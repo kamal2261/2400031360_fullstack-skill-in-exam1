@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Transport Management</title>
+</head>
+
+<body>
+
+<h2>Add Transport</h2>
+
+<form id="addForm">
+    Transport ID: <input type="number" id="transportId" required><br><br>
+    Name: <input type="text" id="name"><br><br>
+    Date: <input type="date" id="date"><br><br>
+    Status: <input type="text" id="status"><br><br>
+    Vehicle Type: <input type="text" id="vehicleType"><br><br>
+    Route: <input type="text" id="route"><br><br>
+
+    <button type="submit">Add Transport</button>
+</form>
+
+<h2>Delete Transport</h2>
+
+Transport ID: <input type="number" id="deleteId">
+<button onclick="deleteTransport()">Delete</button>
+
+<p id="message"></p>
+
+<script>
+
+document.getElementById("addForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const transport = {
+        transportId: document.getElementById("transportId").value,
+        name: document.getElementById("name").value,
+        date: document.getElementById("date").value,
+        status: document.getElementById("status").value,
+        vehicleType: document.getElementById("vehicleType").value,
+        route: document.getElementById("route").value
+    };
+
+    fetch("http://localhost:8080/transport/add", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(transport)
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("message").innerHTML = "Transport Added Successfully!";
+    });
+
+});
+
+function deleteTransport() {
+
+    const id = document.getElementById("deleteId").value;
+
+    fetch("http://localhost:8080/transport/delete/" + id, {
+        method: "DELETE"
+    })
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("message").innerHTML = data;
+    });
+
+}
+
+</script>
+
+</body>
+</html>
